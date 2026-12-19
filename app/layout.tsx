@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import SiteFooter from "@/components/SiteFooter";
+import FloatingAssistant from "@/components/FloatingAssistant";
 import SiteHeader from "@/components/SiteHeader";
 import { site } from "@/content/site";
 import "./globals.css";
@@ -23,6 +24,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <SiteHeader />
         <main id="main-content">{children}</main>
         <SiteFooter />
+        <FloatingAssistant />
       </body>
     </html>
   );

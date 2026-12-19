@@ -1,195 +1,149 @@
 import Link from "next/link";
 import { documents, organs, policies, reformSteps, site, team } from "@/content/site";
 
+const announcements = [
+  { category: "網站", title: "「希望之光」候選內閣網站及智能查詢投入服務", href: "/assistant" },
+  { category: "制度文件", title: "六份學生自治制度草案加入學生立法優先、覆核及釋憲補充條文", href: "/documents" },
+  { category: "政綱", title: "校園生活指引改革：當選後一星期收集意見，一個月提出修訂版", href: "/guideline-reform" },
+  { category: "團隊", title: "候選團隊籌備中，行政組及福利組組長待定", href: "/team" },
+];
+
+const services = [
+  { title: "智能查詢", text: "檢索政綱及六份制度草案，答案附來源。", href: "/assistant" },
+  { title: "政綱總覽", text: "四項核心政策及推行安排。", href: "/platform" },
+  { title: "制度文件庫", text: "六份草案的章節、條文及狀態。", href: "/documents" },
+  { title: "公民參與", text: "意見收集、聯署、公投及覆核。", href: "/participation" },
+];
+
 export default function HomePage() {
   return (
     <>
-      <section className="hero">
-        <div className="hero-rays" aria-hidden="true" />
-        <div className="hero-inner">
-          <p className="eyebrow light">基督教聖約教會堅樂中學</p>
-          <p className="hero-kicker">第28屆學生代表會候選內閣</p>
-          <h1>{site.name}</h1>
-          <p className="hero-statement">{site.statement}</p>
-          <p className="hero-intro">{site.intro}</p>
-          <div className="hero-actions">
-            <Link className="button primary" href="/platform">
-              了解核心政綱
-            </Link>
-            <Link className="button ghost" href="/student-autonomy">
-              查看自治架構
-            </Link>
+      <section className="home-hero">
+        <div className="home-hero-inner">
+          <div className="hero-copy">
+            <p className="kicker">基督教聖約教會堅樂中學｜第28屆學生代表會候選內閣</p>
+            <h1>{site.name}</h1>
+            <p className="hero-statement">{site.statement}</p>
+            <p className="hero-intro">{site.intro}</p>
+            <div className="button-row">
+              <Link className="button button-primary" href="/platform">了解核心政綱</Link>
+              <Link className="button button-outline" href="/assistant">智能查詢</Link>
+            </div>
           </div>
-          <dl className="hero-stats" aria-label="政綱重點">
-            <div>
-              <dt>4</dt>
-              <dd>項核心政策</dd>
+          <aside className="announcement-box" aria-labelledby="announcement-title">
+            <div className="box-heading">
+              <h2 id="announcement-title">最新公布</h2>
+              <Link href="/news">更多公布</Link>
             </div>
-            <div>
-              <dt>6</dt>
-              <dd>份制度草案</dd>
-            </div>
-            <div>
-              <dt>50%</dt>
-              <dd>全校聯署門檻</dd>
-            </div>
-            <div>
-              <dt>15</dt>
-              <dd>人評議委員會構想</dd>
-            </div>
-          </dl>
+            <ul className="announcement-list">
+              {announcements.map((item) => (
+                <li key={item.title}>
+                  <span>{item.category}</span>
+                  <Link href={item.href}>{item.title}</Link>
+                </li>
+              ))}
+            </ul>
+          </aside>
+        </div>
+        <dl className="key-figures" aria-label="政綱重點數字">
+          <div><dt>4</dt><dd>項核心政策</dd></div>
+          <div><dt>6</dt><dd>份制度草案</dd></div>
+          <div><dt>50%</dt><dd>全校聯署門檻</dd></div>
+          <div><dt>15</dt><dd>人評議委員會構想</dd></div>
+        </dl>
+      </section>
+
+      <section className="home-section" aria-labelledby="services-title">
+        <div className="section-title"><h2 id="services-title">服務入口</h2><span>查閱政綱、制度及參與方法</span></div>
+        <div className="service-grid">
+          {services.map((service) => (
+            <Link className="service-item" href={service.href} key={service.title}>
+              <strong>{service.title}</strong><span>{service.text}</span><em>進入 →</em>
+            </Link>
+          ))}
         </div>
       </section>
 
-      <section className="section" aria-labelledby="policies-title">
-        <div className="section-heading">
-          <p className="eyebrow">核心政綱</p>
-          <h2 id="policies-title">改革不應只靠口號，必須有制度承載</h2>
-          <p>
-            我們將校園生活指引改革、學生民主確認、自治制度建設及權益保障連成一套完整方案，讓意見收集、決策、執行、審理與監察各有其位。
-          </p>
-        </div>
-        <div className="policy-grid">
+      <section className="home-section" aria-labelledby="policies-title">
+        <div className="section-title"><h2 id="policies-title">核心政綱</h2><Link href="/platform">政綱總覽</Link></div>
+        <p className="section-lead">改革不應只靠口號，必須有制度承載。意見收集、決策、執行、審理與監察各有其位。</p>
+        <div className="policy-table" role="list">
           {policies.map((policy) => (
-            <article className="policy-card" key={policy.number}>
-              <div className="card-topline">
-                <span>{policy.number}</span>
-                <span className="status-badge">{policy.status}</span>
+            <article className="policy-row" key={policy.number} role="listitem">
+              <span className="policy-number">{policy.number}</span>
+              <div>
+                <p className="meta-line"><span className="status-tag">{policy.status}</span></p>
+                <h3><Link href={policy.href}>{policy.title}</Link></h3>
+                <p>{policy.summary}</p>
               </div>
-              <h3>{policy.title}</h3>
-              <p>{policy.summary}</p>
-              <ul>
-                {policy.points.map((point) => (
-                  <li key={point}>{point}</li>
-                ))}
-              </ul>
-              <Link href={policy.href}>進一步了解 →</Link>
+              <ul>{policy.points.map((point) => <li key={point}>{point}</li>)}</ul>
             </article>
           ))}
         </div>
       </section>
 
-      <section className="section tinted" aria-labelledby="reform-title">
-        <div className="split-heading">
-          <div>
-            <p className="eyebrow">校園生活指引改革</p>
-            <h2 id="reform-title">由收集意見，到正式提出落實</h2>
-          </div>
-          <p>
-            條文模糊及執行標準不一致，應該透過公開程序處理。每一項修訂都應交代內容與理由，再由全校學生確認支持。
-          </p>
+      <section className="home-band" aria-labelledby="reform-title">
+        <div className="home-section">
+          <div className="section-title"><h2 id="reform-title">校園生活指引改革</h2><Link href="/guideline-reform">改革詳情</Link></div>
+          <ol className="step-list">
+            {reformSteps.map((step) => (
+              <li key={step.phase}><span>{step.phase}</span><h3>{step.title}</h3><p>{step.text}</p></li>
+            ))}
+          </ol>
+          <p className="official-notice">按本內閣制度草案，經立法機關或學生公投通過的立法如與校規抵觸，抵觸部分全部無效；立法機關及學生公投可直接修改校規，或立法令校規無效。此制度尚未生效。</p>
         </div>
-        <ol className="timeline">
-          {reformSteps.map((step) => (
-            <li key={step.phase}>
-              <span>{step.phase}</span>
-              <h3>{step.title}</h3>
-              <p>{step.text}</p>
-            </li>
-          ))}
-        </ol>
-        <p className="notice">
-          按本內閣制度草案，經立法機關或學生公投通過的立法如與校規抵觸，抵觸部分全部無效；立法機關及學生公投可直接修改校規，或立法令校規無效。此制度尚未生效。
-        </p>
       </section>
 
-      <section className="section" aria-labelledby="autonomy-title">
-        <div className="section-heading centred">
-          <p className="eyebrow">方案B：三權分立＋獨立監察</p>
-          <h2 id="autonomy-title">四個機關，各司其職，互相制衡</h2>
-          <p>學校是社會的縮影。學生自治不應集中於單一組織，而應以分權、公開及問責建立公信力。</p>
+      <section className="home-section" aria-labelledby="autonomy-title">
+        <div className="section-title"><h2 id="autonomy-title">學生自治制度</h2><Link href="/student-autonomy">制度詳情</Link></div>
+        <p className="section-lead">方案B「三權分立＋獨立監察型」：學校是社會的縮影，學生自治不應集中於單一組織。</p>
+        <div className="organ-table">
+          <div className="students-row"><strong>全體學生</strong><span>民主授權・聯署・公投・議案</span></div>
+          {organs.map((organ) => (
+            <article key={organ.name}><p>{organ.role}</p><h3>{organ.name}</h3><span>{organ.text}</span></article>
+          ))}
         </div>
-        <div className="organ-diagram">
-          <div className="students-node">
-            <strong>全體學生</strong>
-            <span>民主授權・聯署・公投・議案</span>
+        <p className="official-notice">任何人士可申請覆核法案；覆核未獲通過後，如指稱違反《聯合國兒童權利公約》或《學生自治制度》，可向學生司法機關內的憲法法庭申請釋憲。憲法法庭屬司法審理庭，並非第五個機關。</p>
+        <div className="review-box">
+          <div>
+            <p className="meta-line"><span className="status-tag">政綱構想</span></p>
+            <h3>堅樂中學評議委員會</h3>
+            <p>構想由學生代表會、全體學生及校方各派5名代表組成，共15人，處理《校園生活指引》解釋及申訴。涉及校方正式紀律覆核，必須以校方認可及授權為前提。</p>
           </div>
-          <div className="organ-grid">
-            {organs.map((organ) => (
-              <article key={organ.name}>
-                <p>{organ.role}</p>
-                <h3>{organ.name}</h3>
-                <span>{organ.text}</span>
+          <table aria-label="評議委員會組成"><tbody>
+            <tr><th>學生代表會</th><td>5人</td></tr>
+            <tr><th>全體學生</th><td>5人</td></tr>
+            <tr><th>校方</th><td>5人</td></tr>
+          </tbody></table>
+        </div>
+      </section>
+
+      <section className="home-band dark-band" aria-labelledby="documents-title">
+        <div className="home-section">
+          <div className="section-title light-title"><h2 id="documents-title">制度文件庫</h2><Link href="/documents">進入文件庫</Link></div>
+          <p className="section-lead light-lead">所有文件均屬草案，尚未生效，亦未獲校方認可。</p>
+          <div className="document-table">
+            {documents.map((document) => (
+              <article key={document.title}>
+                <span className="status-tag light-tag">草案</span>
+                <h3>《{document.title}（草案）》</h3>
+                <p>{document.note}</p>
+                <strong>{document.chapters}章・{document.articles}條</strong>
               </article>
             ))}
           </div>
-          <p className="diagram-note">權力分立・公開問責・依法自治・保障權利</p>
-          <p className="diagram-note">
-            任何人士可申請覆核法案；覆核未獲通過後，如指稱違反《聯合國兒童權利公約》或《學生自治制度》，可向司法機關內的憲法法庭申請釋憲。
-          </p>
-        </div>
-
-        <div className="review-panel">
-          <div>
-            <p className="eyebrow">評議及權益保障構想</p>
-            <h3>堅樂中學評議委員會</h3>
-            <p>
-              構想由學生代表會、全體學生及校方各派5名代表組成，共15人，處理《校園生活指引》解釋及申訴。涉及校方正式紀律覆核，必須以校方認可及授權為前提。
-            </p>
-          </div>
-          <div className="review-counts" aria-label="評議委員會組成">
-            <div><strong>5</strong><span>學生代表會</span></div>
-            <div><strong>5</strong><span>全體學生</span></div>
-            <div><strong>5</strong><span>校方</span></div>
-          </div>
         </div>
       </section>
 
-      <section className="section dark" aria-labelledby="documents-title">
-        <div className="split-heading light-heading">
-          <div>
-            <p className="eyebrow light">制度文件庫</p>
-            <h2 id="documents-title">六份草案，完整公開</h2>
-          </div>
-          <p>所有文件均屬草案，尚未生效，亦未獲校方認可。網站將標示每份文件的狀態、章節及條文數目。</p>
+      <section className="home-section" aria-labelledby="team-title">
+        <div className="section-title"><h2 id="team-title">候選團隊</h2><Link href="/team">團隊名單</Link></div>
+        <p className="section-lead">候選團隊仍在籌備階段，未全部確認；待定職位如實標示。</p>
+        <div className="table-wrap">
+          <table>
+            <thead><tr><th>職位</th><th>姓名</th><th>狀態</th></tr></thead>
+            <tbody>{team.map((member) => <tr key={member.role}><th scope="row">{member.role}</th><td>{member.names}</td><td>{member.names === "待定" ? "待定" : "籌備中／待確認"}</td></tr>)}</tbody>
+          </table>
         </div>
-        <div className="document-list">
-          {documents.map((document) => (
-            <article key={document.title}>
-              <div>
-                <span className="status-badge dark-badge">草案</span>
-                <h3>《{document.title}（草案）》</h3>
-                <p>{document.note}</p>
-              </div>
-              <p className="document-meta">
-                {document.chapters}章・{document.articles}條
-              </p>
-            </article>
-          ))}
-        </div>
-        <Link className="button primary" href="/documents">
-          進入制度文件庫
-        </Link>
-      </section>
-
-      <section className="section" aria-labelledby="team-title">
-        <div className="split-heading">
-          <div>
-            <p className="eyebrow">候選團隊</p>
-            <h2 id="team-title">籌備中的團隊名單</h2>
-          </div>
-          <p>候選團隊仍在籌備階段，未全部確認。以下按現階段分工列出，待定職位如實標示，不宣稱全體已正式加入。</p>
-        </div>
-        <div className="team-grid">
-          {team.map((member) => (
-            <article key={member.role}>
-              <p>{member.role}</p>
-              <h3>{member.names}</h3>
-              <span>{member.names === "待定" ? "待定" : "籌備中／待確認"}</span>
-            </article>
-          ))}
-        </div>
-      </section>
-
-      <section className="participation-cta">
-        <div>
-          <p className="eyebrow light">公民參與</p>
-          <h2>校園事務，應由學生共同參與</h2>
-          <p>意見收集、聯署、公民投票及學生議案，是讓學生意見進入正式程序的重要途徑。</p>
-        </div>
-        <Link className="button primary" href="/participation">
-          了解參與方式
-        </Link>
       </section>
     </>
   );

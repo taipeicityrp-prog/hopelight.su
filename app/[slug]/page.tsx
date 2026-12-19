@@ -1,37 +1,68 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { plannedPages } from "@/content/site";
+import { pageDetails } from "@/content/site";
 
 export function generateStaticParams() {
-  return Object.keys(plannedPages).map((slug) => ({ slug }));
+  return Object.keys(pageDetails).map((slug) => ({ slug }));
 }
 
 export function generateMetadata({ params }: { params: { slug: string } }) {
-  const page = plannedPages[params.slug];
+  const page = pageDetails[params.slug];
   return page ? { title: page.title, description: page.summary } : {};
 }
 
-export default function PlannedPage({ params }: { params: { slug: string } }) {
-  const page = plannedPages[params.slug];
+export default function ContentPage({ params }: { params: { slug: string } }) {
+  const page = pageDetails[params.slug];
   if (!page) notFound();
-
   return (
-    <section className="page-shell">
-      <p className="eyebrow">希望之光候選內閣</p>
-      <span className="status-badge">{page.status}</span>
-      <h1>{page.title}</h1>
-      <p className="page-summary">{page.summary}</p>
-      <div className="planned-grid">
-        {page.items.map((item) => (
-          <article key={item}>
-            <h2>{item}</h2>
-            <p>本部分將按已確認資料逐步完成，內容狀態會清楚標示。</p>
-          </article>
-        ))}
+    <>
+      <div className="page-banner">
+        <div className="page-banner-inner">
+          <p className="breadcrumb"><Link href="/">首頁</Link><span aria-hidden="true">／</span>{page.title}</p>
+          <div className="page-title-row">
+            <h1>{page.title}</h1>
+            <span className="status-tag">{page.status}</span>
+          </div>
+          <p>{page.summary}</p>
+        </div>
       </div>
-      <Link className="button dark-button" href="/">
-        返回首頁
-      </Link>
-    </section>
+      <div className="content-layout">
+        <article className="content-article">
+          {page.sections.map((section) => (
+            <section className="content-section" key={section.heading}>
+              <h2>{section.heading}</h2>
+              {section.paragraphs?.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+              {section.bullets && (
+                <ul className="ruled-list">
+                  {section.bullets.map((bullet) => <li key={bullet}>{bullet}</li>)}
+                </ul>
+              )}
+              {section.table && (
+                <div className="table-wrap">
+                  <table>
+                    <thead><tr>{section.table.headers.map((header) => <th key={header}>{header}</th>)}</tr></thead>
+                    <tbody>
+                      {section.table.rows.map((row) => (
+                        <tr key={row.join("|")}>{row.map((cell, index) => index === 0 ? <th scope="row" key={cell}>{cell}</th> : <td key={`${cell}-${index}`}>{cell}</td>)}</tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              )}
+            </section>
+          ))}
+        </article>
+        <aside className="content-aside" aria-label="相關連結">
+          <h2>相關連結</h2>
+          <ul>
+            {page.related.map((item) => <li key={item.href}><Link href={item.href}>{item.label}</Link></li>)}
+          </ul>
+          <div className="aside-notice">
+            <strong>資料狀態</strong>
+            <p>制度文件屬草案，尚未生效，亦未獲校方認可。</p>
+          </div>
+        </aside>
+      </div>
+    </>
   );
 }
