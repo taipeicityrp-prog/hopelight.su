@@ -104,6 +104,7 @@ export default function HomePage() {
           ))}
         </div>
         <p className="official-notice">任何人士可申請覆核法案；覆核未獲通過後，如指稱違反《聯合國兒童權利公約》或《學生自治制度》，可向學生司法機關內的憲法法庭申請釋憲。憲法法庭屬司法審理庭，並非第五個機關。</p>
+        <p className="org-chart-link"><Link className="button button-outline" href="/student-autonomy#org-chart">查看組織架構圖</Link></p>
         <div className="review-box">
           <div>
             <p className="meta-line"><span className="status-tag">政綱構想</span></p>
@@ -140,8 +141,8 @@ export default function HomePage() {
         <p className="section-lead">候選團隊仍在籌備階段，未全部確認；待定職位如實標示。</p>
         <div className="table-wrap">
           <table>
-            <thead><tr><th>職位</th><th>姓名</th><th>狀態</th></tr></thead>
-            <tbody>{team.map((member) => <tr key={member.role}><th scope="row">{member.role}</th><td>{member.names}</td><td>{member.names === "待定" ? "待定" : "籌備中／待確認"}</td></tr>)}</tbody>
+            <thead><tr><th>職位</th><th>所屬機關</th><th>姓名</th><th>狀態</th></tr></thead>
+            <tbody>{team.map((member) => <tr key={member.role}><th scope="row">{member.role}</th><td>{member.organ}</td><td>{member.names}</td><td>{member.names === "待定" ? "待定" : "籌備中／待確認"}</td></tr>)}</tbody>
           </table>
         </div>
       </section>

@@ -600,3 +600,44 @@ tbody tr:last-child th,tbody tr:last-child td{border-bottom:1px solid var(--gov-
   .assistant-panel{width:calc(100vw - 32px)}
   .floating-assistant{right:16px;bottom:16px}
 }
+/* 組織架構圖（GSRP gov 風格） */
+.org-chart-wrap{max-width:1200px;margin:0 auto;padding:2rem 1rem 0;scroll-margin-top:1rem}
+.org-chart-heading{display:flex;align-items:center;gap:.75rem;border-bottom:2px solid var(--gov-primary);padding-bottom:.5rem}
+.org-chart-heading h2{margin:0;font-size:1.35rem;color:var(--gov-primary)}
+.org-chart-lead{color:var(--gov-text-soft);margin:.9rem 0 1.4rem}
+.org-tree{display:flex;flex-direction:column;align-items:center}
+.org-node{background:#fff;border:1px solid var(--gov-border-strong);border-top:4px solid var(--gov-primary);border-radius:4px;padding:.8rem 1.4rem;text-align:center;max-width:520px;width:100%}
+.org-node strong{display:block;color:var(--gov-primary-dark);font-size:1.15rem;letter-spacing:1px}
+.org-node span{color:var(--gov-muted);font-size:.9rem}
+.org-node-root{background:var(--gov-primary);border-color:var(--gov-primary)}
+.org-node-root strong{color:#fff}
+.org-node-root span{color:#dbeafe}
+.org-node-top{position:relative;margin-bottom:28px}
+.org-node-top::after{content:"";position:absolute;left:50%;top:100%;width:2px;height:28px;background:var(--gov-border-strong)}
+.org-node-root{position:relative;margin-bottom:28px}
+.org-node-root::after{content:"";position:absolute;left:50%;top:100%;width:2px;height:28px;background:var(--gov-border-strong)}
+.org-grid{display:grid;gap:1rem;width:100%;grid-template-columns:1fr}
+.org-branch{background:#fff;border:1px solid var(--gov-border);border-radius:4px;overflow:hidden;display:flex;flex-direction:column}
+.org-branch header{background:var(--gov-primary-soft);border-bottom:2px solid var(--gov-primary);padding:.8rem 1rem}
+.org-branch header p{margin:0;color:var(--gov-primary);font-weight:700;font-size:.85rem}
+.org-branch header h3{margin:.15rem 0;color:var(--gov-primary-dark);font-size:1.15rem}
+.org-branch header span{color:var(--gov-muted);font-size:.88rem}
+.org-branch ul{list-style:none;margin:0;padding:0}
+.org-branch li{padding:.65rem 1rem;border-bottom:1px solid var(--gov-border)}
+.org-branch li:last-child{border-bottom:0}
+.org-branch li strong{display:block;color:var(--gov-text)}
+.org-branch li span{color:var(--gov-muted);font-size:.9rem}
+.org-node-concept{border-style:dashed;margin-top:1.4rem}
+.org-node-concept p{margin:0 0 .3rem}
+.org-chart-link{margin:1rem 0 0}
+@media (min-width:760px){
+  .org-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media (min-width:1024px){
+  .org-grid{grid-template-columns:repeat(4,1fr);position:relative;padding-top:28px}
+  .org-grid::before{content:"";position:absolute;top:0;left:12.5%;right:12.5%;height:2px;background:var(--gov-border-strong)}
+  .org-branch{position:relative}
+  .org-branch::before{content:"";position:absolute;left:50%;top:-28px;width:2px;height:28px;background:var(--gov-border-strong)}
+  .org-node-root{margin-bottom:0}
+  .org-node-root::after{height:28px}
+}

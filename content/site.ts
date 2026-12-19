@@ -116,15 +116,15 @@ export const documents = [
 ];
 
 export const team = [
-  { role: "主席", names: "范信浠" },
-  { role: "副主席", names: "周儷庭、香梓軒" },
-  { role: "秘書長", names: "姚雅曦" },
-  { role: "行政組組長／文書", names: "待定" },
-  { role: "美術組組長", names: "陳天兒、梁榮俊" },
-  { role: "財政組組長", names: "梁竣然" },
-  { role: "宣傳組組長", names: "周展楠、黎慧儀" },
-  { role: "福利組組長", names: "待定" },
-  { role: "學生權利組組長", names: "溫柏豪" },
+  { role: "主席", organ: "行政機關", names: "范信浠" },
+  { role: "副主席", organ: "行政機關", names: "周儷庭、香梓軒" },
+  { role: "秘書長", organ: "行政機關", names: "姚雅曦" },
+  { role: "行政組組長／文書", organ: "行政機關", names: "待定" },
+  { role: "美術組組長", organ: "行政機關", names: "陳天兒、梁榮俊" },
+  { role: "財政組組長", organ: "行政機關", names: "梁竣然" },
+  { role: "宣傳組組長", organ: "行政機關", names: "周展楠、黎慧儀" },
+  { role: "福利組組長", organ: "行政機關", names: "待定" },
+  { role: "學生權利組組長", organ: "司法機關", names: "溫柏豪" },
 ];
 
 export const plannedPages: Record<
@@ -220,7 +220,7 @@ export const pageDetails: Record<string, PageDetail> = {
     status: "籌備中／未全部確認",
     summary: "候選團隊仍在籌備階段。以下按現階段分工列出，待定職位如實標示，不宣稱全體已正式加入。",
     sections: [
-      { heading: "現階段分工", table: { headers: ["職位", "姓名", "狀態"], rows: team.map((member) => [member.role, member.names, member.names === "待定" ? "待定" : "籌備中／待確認"]) } },
+      { heading: "現階段分工", table: { headers: ["職位", "所屬機關", "姓名", "狀態"], rows: team.map((member) => [member.role, member.organ, member.names, member.names === "待定" ? "待定" : "籌備中／待確認"]) } },
       { heading: "團隊籌備原則", bullets: ["未確認成員不列作已正式加入。", "行政組組長／文書及福利組組長現為待定。", "成員資料、相片及正式介紹將於確認後更新。", "網站不會公開未經確認的私人聯絡資料。"] },
     ],
     related: [{ label: "關於我們", href: "/about" }, { label: "聯絡我們", href: "/contact" }],

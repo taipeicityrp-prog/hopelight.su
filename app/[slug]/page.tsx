@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { pageDetails } from "@/content/site";
+import OrgChart from "@/components/OrgChart";
 
 export function generateStaticParams() {
   return Object.keys(pageDetails).map((slug) => ({ slug }));
@@ -26,6 +27,7 @@ export default function ContentPage({ params }: { params: { slug: string } }) {
           <p>{page.summary}</p>
         </div>
       </div>
+      {params.slug === "student-autonomy" && <OrgChart />}
       <div className="content-layout">
         <article className="content-article">
           {page.sections.map((section) => (
