@@ -37,6 +37,8 @@ const branches: OrganBranch[] = [
       { name: "學生權益及福利委員會", text: "研究學生權益、福利及校園公共政策。" },
       { name: "學生請願及公民參與委員會", text: "受理學生議案、聯署、請願及公民參與事項。" },
       { name: "專責委員會", text: "按需要設立，研究特定政策或制度事項。" },
+      { name: "評議委員會（將會設立）", text: "轄下立法機關；學生代表會、全體學生及校方各5名，共15人，負責校園生活指引詮釋、投訴及申訴評議。屬政綱主張，未寫入現有制度草案條文。" },
+      { name: "學生儀容評議委員會（將會設立）", text: "轄下立法機關；委員由學生議員擔任，就學生儀容相關指引及爭議作評議，細節由相關規程訂明。" },
     ],
   },
   {
@@ -103,11 +105,6 @@ export default function OrgChart() {
               {branch.note && <p className="org-branch-note">{branch.note}</p>}
             </article>
           ))}
-        </div>
-        <div className="org-node org-node-concept">
-          <p><span className="status-tag">構想</span></p>
-          <strong>堅樂中學評議委員會</strong>
-          <span>學生代表會、全體學生及校方各5名，共15人；處理指引解釋及申訴。此為政綱構想，尚未設立，未列入現有七份制度草案。</span>
         </div>
       </div>
     </section>

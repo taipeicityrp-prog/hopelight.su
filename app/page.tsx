@@ -49,7 +49,7 @@ export default function HomePage() {
           <div><dt>4</dt><dd>項核心政策</dd></div>
           <div><dt>7</dt><dd>份制度草案</dd></div>
           <div><dt>50%</dt><dd>全校聯署門檻</dd></div>
-          <div><dt>15</dt><dd>人評議委員會構想</dd></div>
+          <div><dt>15</dt><dd>人評議委員會（將會設立）</dd></div>
         </dl>
       </section>
 
@@ -109,7 +109,7 @@ export default function HomePage() {
           <div>
             <p className="meta-line"><span className="status-tag">政綱構想</span></p>
             <h3>堅樂中學評議委員會</h3>
-            <p>構想由學生代表會、全體學生及校方各派5名代表組成，共15人，處理《校園生活指引》解釋及申訴。涉及校方正式紀律覆核，必須以校方認可及授權為前提。</p>
+            <p>將會設立，轄下學生立法機關，由學生代表會、全體學生及校方各派5名代表組成，共15人，負責《校園生活指引》詮釋、投訴及申訴評議。涉及校方正式紀律覆核，必須以校方認可及授權為前提。此屬政綱主張，未寫入現有制度草案條文。另將會設立學生儀容評議委員會，同樣轄下立法機關，委員由學生議員擔任。</p>
           </div>
           <table aria-label="評議委員會組成"><tbody>
             <tr><th>學生代表會</th><td>5人</td></tr>
