@@ -92,11 +92,11 @@ const registry: Array<Omit<LawRecord, "articles"> & { source: string }> = [
     category: "立法機關",
     status: "草案",
     chapters: 16,
-    articlesCount: 112,
+    articlesCount: 115,
     promulgationDate: "待最終確認版本列明",
     effectiveDate: "待最終確認版本列明",
     enactedBy: "候選內閣籌備草案",
-    history: ["議事、立規及監督草案；已加入學生立法優先、覆核及釋憲修訂補充條文。"],
+    history: ["議事、立規及監督草案；已加入學生立法優先、覆核及釋憲修訂補充條文。", "第八十三條常設委員會清單新增評議委員會及學生儀容評議委員會，並增補第八十三條之一至之三（共115條）。"],
     summary: "訂明學生立法機關的議事、提案、審議、表決、預算審查及監督程序。",
   },
   {
