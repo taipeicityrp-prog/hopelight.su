@@ -400,3 +400,203 @@ tbody tr:last-child th, tbody tr:last-child td { border-bottom: 0; }
 .reply-list p { margin: .3rem 0 0; white-space: pre-wrap; }
 @media (min-width: 760px) { .form-row { grid-template-columns: 1fr 1fr; } }
 @media (min-width: 1024px) { .mailbox-grid { grid-template-columns: 1.25fr .75fr; } }
+
+/* ===== GSRP 款視覺語言（台灣政府網站傳統式，與 GSRP gov.css 同一色值/字體/元件） =====
+   主色政府藍 #005CA9；深藍 #003D73；淺藍 #EAF2F9；背景淺灰 #F5F6F7；
+   文字 #1C2B3A；邊框 #D5DCE3。只改 UI，不改功能/內容。 */
+:root{
+  --gov-bg:#f5f6f7;--gov-surface:#fff;--gov-surface-muted:#f1f5f9;--gov-text:#1c2b3a;
+  --gov-text-soft:#3d4b5c;--gov-muted:#5b6b7c;--gov-border:#d5dce3;--gov-border-strong:#b6c0cc;
+  --gov-primary:#005ca9;--gov-primary-dark:#003d73;--gov-primary-deep:#003d73;
+  --gov-primary-soft:#eaf2f9;--gov-primary-pale:#e3edf6;--gov-primary-btn:#005ca9;
+  --gov-primary-btn-hover:#004b8a;--gov-on-primary:#fff;
+  --navy:#005ca9;--navy-dark:#003d73;--navy-mid:#004b8a;--gold:#005ca9;--gold-light:#eaf2f9;
+  --red:#991b1b;--ink:#1c2b3a;--muted:#5b6b7c;--line:#d5dce3;--line-dark:#b6c0cc;
+  --paper:#f5f6f7;--wash:#eaf2f9;--wash-2:#e3edf6;
+}
+body{background:var(--gov-bg);color:var(--gov-text);line-height:1.6;
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans TC","PingFang HK","Microsoft JhengHei",sans-serif}
+a{color:var(--gov-primary)} a:hover{color:var(--gov-primary-btn-hover)}
+h1,h2,h3,.footer-brand,.brand strong,.laws-brand strong,.hero-statement,.header-statement,
+.laws-seal,.brand-seal span,.announcement-box .box-heading h2,.service-item strong,
+.policy-number,.key-figures dt,.laws-stats dt,.students-row strong,.assistant-toolbar strong,
+.law-article h4,.laws-footer strong,.laws-brand-row>p{
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans TC","PingFang HK","Microsoft JhengHei",sans-serif}
+.skip-link{background:var(--gov-primary-deep);color:#fff}
+/* 頂部工具列（深藍）+ 白色機關橫額 + 政府藍導覽列 */
+.utility-bar,.laws-utility{background:var(--gov-primary-deep);color:#dbeafe}
+.site-header,.laws-header{background:var(--gov-surface);border-bottom:3px solid var(--gov-primary)}
+.header-inner,.laws-brand-row{max-width:1200px;padding-top:12px;padding-bottom:12px}
+.brand-seal,.laws-seal{width:44px;height:44px;flex-basis:44px;border:0;outline:0;border-radius:4px;
+  background:var(--gov-primary-btn);display:inline-flex;align-items:center;justify-content:center}
+.brand-seal span,.laws-seal{color:#fff;font-size:17px;font-weight:700;letter-spacing:1px}
+.brand strong{font-size:22px;font-weight:700;letter-spacing:2px;color:var(--gov-primary-dark)}
+.brand small,.laws-brand small{font-size:13px;color:var(--gov-muted);letter-spacing:1px}
+.laws-brand strong{font-size:22px;color:var(--gov-primary-dark);letter-spacing:2px}
+.header-statement,.laws-brand-row>p{border-left:3px solid var(--gov-primary);color:var(--gov-text-soft);font-size:15px}
+.main-nav,.laws-nav{background:var(--gov-primary-btn)}
+.main-nav a,.laws-nav a{font-weight:400;padding:10px 16px;border-right:1px solid rgba(255,255,255,.25)}
+.main-nav a:hover,.main-nav a:focus,.laws-nav a:hover{background:var(--gov-primary-btn-hover)}
+.main-nav .nav-assistant{background:var(--gov-primary-deep);color:#fff}
+.mobile-menu summary{border:1px solid var(--gov-primary);border-radius:4px;color:var(--gov-primary);font-weight:400;background:#fff;padding:6px 12px}
+.mobile-menu nav{border-color:var(--gov-border);border-radius:4px;box-shadow:0 4px 12px rgba(0,0,0,.15)}
+.mobile-menu nav a{font-weight:400;color:var(--gov-primary);padding:10px 20px}
+.mobile-menu nav a:hover{background:var(--gov-primary-soft)}
+.mobile-menu nav a:last-child{background:var(--gov-primary-soft)}
+/* 麵包屑：白底框 + ::: 地標 */
+.breadcrumb{background:var(--gov-surface);border:1px solid var(--gov-border);padding:6px 12px;
+  font-size:14px;color:var(--gov-muted);margin:0 0 16px}
+.breadcrumb::before{content:"::: ";color:var(--gov-primary);font-weight:700}
+.breadcrumb a{color:var(--gov-primary);text-decoration:none}.breadcrumb a:hover{text-decoration:underline}
+/* 按鈕 gov-btn / 標籤 gov-badge */
+.button{border-radius:4px;border:1px solid var(--gov-primary);font-weight:400;min-height:0;padding:10px 20px;font-size:16px}
+.button-primary{background:var(--gov-primary-btn);color:#fff}.button-primary:hover{background:var(--gov-primary-btn-hover)}
+.button-outline{background:#fff;color:var(--gov-primary)}.button-outline:hover{background:var(--gov-primary-soft);color:var(--gov-primary)}
+.status-tag{border:0;border-radius:12px;padding:2px 10px;font-size:13px;font-weight:600;background:#fef3c7;color:#92400e}
+.status-tag.light-tag{background:var(--gov-primary-pale);color:var(--gov-text-soft)}
+/* 表格 gov-table */
+.table-wrap{border:1px solid var(--gov-border);border-radius:4px;background:#fff}
+table{font-size:15px}
+th,td{border:1px solid var(--gov-border);padding:10px 12px}
+thead th{background:var(--gov-primary-pale);color:var(--gov-primary-dark);border-bottom:1px solid var(--gov-border)}
+tbody th{background:var(--gov-primary-pale);color:var(--gov-primary-dark)}
+tbody tr:nth-child(even) td{background:var(--gov-surface-muted)}
+tbody tr:last-child th,tbody tr:last-child td{border-bottom:1px solid var(--gov-border)}
+/* 首頁 */
+.home-hero{background:var(--gov-bg);border-bottom:0}
+.home-hero-inner,.key-figures,.home-section,.content-layout,.assistant-page-layout,.mailbox-layout{max-width:1080px}
+.hero-copy h1{font-size:clamp(2.2rem,7vw,3.4rem);letter-spacing:2px;color:var(--gov-primary-dark)}
+.hero-statement{color:var(--gov-primary);font-size:clamp(1.15rem,4vw,1.5rem)}
+.kicker,.announcement-list span,.step-list span,.organ-table article p,.law-hit-section,.reply-list time{color:var(--gov-primary)}
+.announcement-box,.content-aside,.mailbox-panel,.law-search-form,.law-toc,.assistant-chat{
+  background:var(--gov-surface);border:1px solid var(--gov-border);border-top:3px solid var(--gov-primary);border-radius:4px}
+.box-heading h2,.content-aside h2{color:var(--gov-primary)}
+.announcement-list a{font-weight:400;color:var(--gov-primary)}
+.key-figures div{border-top:4px solid var(--gov-primary);border:1px solid var(--gov-border);border-top:4px solid var(--gov-primary);text-align:center;border-radius:4px;background:#fff}
+.key-figures dt{font-size:32px;color:var(--gov-primary);font-weight:700}
+.key-figures dd{font-size:15px;color:var(--gov-text-soft)}
+.home-section{padding-top:24px;padding-bottom:24px}
+.home-band{background:transparent;border:0}
+.dark-band{background:transparent;color:var(--gov-text)}
+.section-title{border-bottom:2px solid var(--gov-primary);padding-bottom:8px}
+.section-title h2{font-size:22px;color:var(--gov-primary)}
+.light-title{border-color:var(--gov-primary)}.light-title h2{color:var(--gov-primary)}.light-title a{color:var(--gov-primary)}
+.section-lead,.light-lead{color:var(--gov-text-soft)}
+.service-grid{gap:16px;border:0}
+.service-item{background:#fff;border:1px solid var(--gov-border);border-top:3px solid var(--gov-primary);border-radius:4px;padding:18px}
+.service-item:last-child{border-bottom:1px solid var(--gov-border)}
+.service-item strong{font-size:17px;color:var(--gov-primary)}
+.service-item span{font-size:14px;line-height:1.6;color:var(--gov-text-soft)}
+.service-item em{color:var(--gov-primary);font-weight:700;font-size:14px}
+.service-item:hover{background:var(--gov-primary-soft);border-color:var(--gov-primary)}
+.policy-table{background:#fff;border:1px solid var(--gov-border);border-radius:4px;padding:8px 24px}
+.policy-number{font-size:22px;color:var(--gov-primary)}
+.policy-row h3{font-size:17px}.policy-row h3 a{color:var(--gov-primary)}
+.step-list,.organ-table{border:1px solid var(--gov-border);border-radius:4px;background:#fff}
+.step-list h3,.organ-table h3{color:var(--gov-primary);font-size:17px}
+.students-row{background:var(--gov-primary-btn);color:#fff}.students-row span{color:#dbeafe}
+.official-notice,.aside-notice,.law-empty{background:#fef3c7;border:1px solid #d9a400;color:#92400e;border-radius:4px}
+.review-box{background:#fff;border:1px solid var(--gov-border);border-top:3px solid var(--gov-primary);border-radius:4px}
+.review-box h3{color:var(--gov-primary);font-size:20px}
+.document-table{background:#fff;border:1px solid var(--gov-border);border-radius:4px;padding:8px 24px}
+.document-table article{border-bottom:1px solid var(--gov-border)}
+.document-table h3{color:var(--gov-primary);font-size:17px}
+.document-table p{color:var(--gov-text-soft)}
+.document-table strong{color:var(--gov-primary-dark)}
+/* 內頁 gov-card 感覺 */
+.page-banner{background:transparent;border-bottom:0}
+.page-banner-inner{max-width:1080px;padding-top:20px;padding-bottom:0}
+.page-title-row{border-bottom:2px solid var(--gov-primary);padding-bottom:8px}
+.page-title-row h1{font-size:22px;color:var(--gov-primary)}
+.page-banner-inner>p:last-child{color:var(--gov-text-soft);margin-top:12px}
+.content-layout,.assistant-page-layout,.mailbox-layout{padding-top:20px}
+.content-section,.mailbox-intro{background:#fff;border:1px solid var(--gov-border);border-radius:4px;padding:24px;margin-bottom:20px}
+.content-section h2,.mailbox-intro h2,.mailbox-panel h2{font-size:20px;color:var(--gov-primary);
+  border-left:0;border-bottom:2px solid var(--gov-primary);padding:0 0 8px}
+.ruled-list li::before{color:var(--gov-primary)}
+.content-aside li a{font-weight:400;color:var(--gov-primary)}
+/* 智能查詢 ai-* */
+.assistant-toolbar{background:var(--gov-primary-soft);border-bottom:1px solid var(--gov-border)}
+.assistant-toolbar strong{color:var(--gov-primary-dark);font-size:16px}
+.suggestion-list button{border:1px solid var(--gov-primary);border-radius:999px;color:var(--gov-primary);font-weight:400;padding:6px 12px;font-size:14px}
+.suggestion-list button:hover:not(:disabled){background:var(--gov-primary-soft)}
+.chat-message{border:1px solid var(--gov-border);border-radius:8px;padding:10px 14px;background:#fff;max-width:85%}
+.chat-message.user{border-color:var(--gov-primary-btn);background:var(--gov-primary-btn);color:#fff;justify-self:end}
+.chat-message.user .chat-role{color:#fff}
+.chat-role{color:var(--gov-primary-dark)}
+.source-box{background:var(--gov-surface-muted);border:1px solid var(--gov-border);border-radius:4px}
+.source-box summary{color:var(--gov-primary)}
+.source-box span{color:var(--gov-primary-dark)}
+.chat-form label{color:var(--gov-primary-dark);font-weight:600}
+.chat-form input{border:1px solid var(--gov-border-strong);border-radius:4px 0 0 4px;padding:10px 12px}
+.chat-form input:focus{outline:2px solid var(--gov-primary);outline-offset:-2px}
+.chat-form button{background:var(--gov-primary-btn);border:1px solid var(--gov-primary);border-radius:0 4px 4px 0;font-weight:400;padding:10px 20px}
+.chat-form button:hover:not(:disabled){background:var(--gov-primary-btn-hover)}
+.floating-assistant{right:20px;bottom:20px}
+.assistant-toggle{width:60px;height:60px;border-radius:50%;border:0;background:var(--gov-primary-btn);
+  box-shadow:0 4px 12px rgba(0,0,0,.25);font-size:13px;padding:6px;line-height:1.3}
+.assistant-toggle:hover{background:var(--gov-primary-btn-hover)}
+.assistant-panel{width:380px;max-width:calc(100vw - 40px);border:1px solid var(--gov-border-strong);
+  border-top:4px solid var(--gov-primary);border-radius:8px;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+.assistant-panel-head{background:var(--gov-primary-soft);color:var(--gov-primary-dark);border-bottom:1px solid var(--gov-border)}
+.assistant-panel-head a{color:var(--gov-primary)}
+.assistant-panel-head button{border:1px solid var(--gov-primary);border-radius:4px;color:var(--gov-primary)}
+/* 胖頁尾 */
+.site-footer{background:var(--gov-primary-soft);color:var(--gov-text-soft);border-top:3px solid var(--gov-primary);margin-top:32px}
+.footer-inner{max-width:1080px;padding:24px 20px 0}
+.footer-brand{font-size:20px;color:var(--gov-primary-dark);letter-spacing:2px}
+.footer-org{color:var(--gov-primary-dark)}
+.site-footer nav a,.footer-info a{color:var(--gov-primary);font-size:14px}
+.site-footer nav a:hover,.footer-info a:hover{color:var(--gov-primary);text-decoration:underline}
+.footer-info h2{font-size:15px;color:var(--gov-primary-dark);letter-spacing:2px;border-bottom:1px solid var(--gov-border);padding-bottom:6px}
+.footer-bottom{background:var(--gov-primary-deep);color:#fff;margin:24px -20px 0;padding:16px 20px;font-size:14px;border-top:0}
+/* 法規資料庫 */
+.laws-site{background:var(--gov-bg)}
+.laws-utility>div,.laws-brand-row,.laws-nav>div,.laws-main,.laws-footer>div{max-width:1080px}
+.laws-main{padding-top:20px}
+.laws-intro,.law-title-block{background:#fff;border:1px solid var(--gov-border);border-radius:4px;padding:24px;margin-bottom:20px}
+.laws-intro h1,.law-title-block h1{font-size:22px;color:var(--gov-primary);border-bottom:2px solid var(--gov-primary);padding-bottom:8px}
+.laws-stats{border:0;gap:16px}
+.laws-stats div{background:#fff;border:1px solid var(--gov-border);border-top:4px solid var(--gov-primary);border-radius:4px;text-align:center}
+.laws-stats dt{font-size:32px;color:var(--gov-primary)}
+.law-search-form{background:#fff}
+.law-search-form label,.law-filter-row label{font-weight:600;color:var(--gov-primary-dark)}
+.law-search-main input,.law-filter-row select{border:1px solid var(--gov-border-strong);border-radius:4px;padding:10px 12px;font-size:16px}
+.law-search-main input{border-radius:4px 0 0 4px}
+.law-search-main button{background:var(--gov-primary-btn);border:1px solid var(--gov-primary);border-radius:0 4px 4px 0;font-weight:400;padding:10px 20px}
+.law-search-main button:hover{background:var(--gov-primary-btn-hover)}
+.law-clear{border:1px solid var(--gov-primary);border-radius:4px;color:var(--gov-primary);font-weight:400;padding:10px 20px}
+.law-clear:hover{background:var(--gov-primary-soft)}
+.law-results,.law-hit-list{background:#fff;border:1px solid var(--gov-border);border-radius:4px;padding:8px 24px}
+.law-hit-list{border-top:1px solid var(--gov-border)}
+.law-hit-list h3 a{color:var(--gov-primary)}
+.law-subheading{font-size:20px;color:var(--gov-primary);border-left:0;border-bottom:2px solid var(--gov-primary);padding:0 0 8px}
+.law-toc h2{color:var(--gov-primary);font-size:17px}
+.law-toc a{font-weight:400;color:var(--gov-primary)}
+.law-chapter{background:#fff;border:1px solid var(--gov-border);border-radius:4px;padding:16px 24px}
+.law-chapter>h3{background:transparent;color:var(--gov-primary);font-size:17px;padding:0 0 8px;border-bottom:2px solid var(--gov-primary)}
+.law-article h4{color:var(--gov-primary-dark);font-size:16px}
+.law-article:target{background:var(--gov-primary-soft);outline:1px solid var(--gov-primary)}
+.copy-link{border:1px solid var(--gov-primary);border-radius:4px;color:var(--gov-primary);font-weight:400;padding:6px 12px;font-size:14px}
+.copy-link:hover{background:var(--gov-primary-soft)}
+.laws-footer{background:var(--gov-primary-soft);color:var(--gov-text-soft);border-top:3px solid var(--gov-primary);margin-top:32px}
+.laws-footer strong{color:var(--gov-primary-dark);font-size:17px}
+.laws-footer-links a{color:var(--gov-primary);font-weight:400}
+/* 會長信箱表單 gov-field */
+.mailbox-form label{font-weight:600;color:var(--gov-primary-dark)}
+.mailbox-form input,.mailbox-form select,.mailbox-form textarea{border:1px solid var(--gov-border-strong);border-radius:4px;padding:10px 12px;font-size:16px}
+.mailbox-form input:focus,.mailbox-form select:focus,.mailbox-form textarea:focus{outline:2px solid var(--gov-primary);outline-offset:-2px}
+.mailbox-form fieldset{border:1px solid var(--gov-border);border-radius:4px}
+.mailbox-form legend{font-weight:700;color:var(--gov-primary-dark)}
+.mailbox-form .check-label input,.mailbox-form .radio-label input{accent-color:var(--gov-primary);width:20px;height:20px}
+.form-error{background:#fee2e2;border:1px solid #fecaca;color:#991b1b;border-radius:4px;padding:12px}
+.form-success{background:#dcfce7;border:1px solid #bbf7d0;color:#166534;border-radius:4px;padding:12px}
+.form-success code{color:#166534}
+.case-result{border-top:2px solid var(--gov-primary)}
+.case-result h3,.case-result h4{color:var(--gov-primary)}
+@media (max-width:720px){
+  .content-section,.mailbox-intro,.laws-intro,.law-title-block{padding:16px}
+  .chat-message{max-width:95%}
+  .assistant-panel{width:calc(100vw - 32px)}
+  .floating-assistant{right:16px;bottom:16px}
+}
