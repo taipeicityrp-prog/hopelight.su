@@ -16,7 +16,7 @@ const suggestions = [
 
 export default function AssistantChat({ expanded = false }: { expanded?: boolean }) {
   const [messages, setMessages] = useState<Message[]>([
-    { role: "assistant", content: "歡迎使用希望之光智能查詢。你可查詢政綱、學生自治制度、六份制度草案、候選團隊及公民參與安排；系統會先檢索資料，再附上來源回答。" },
+    { role: "assistant", content: "歡迎使用希望之光智能查詢。你可查詢政綱、學生自治制度、七份制度草案、候選團隊及公民參與安排；系統會先檢索資料，再附上來源回答。" },
   ]);
   const [input, setInput] = useState("");
   const [loading, setLoading] = useState(false);

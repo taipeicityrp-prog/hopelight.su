@@ -42,7 +42,7 @@ id: "site-review-committee",
 source: "希望之光評議及權益保障政綱",
 section: "堅樂中學評議委員會構想",
 chapter: "政綱構想",
-text: "構想設立堅樂中學評議委員會，由學生代表會、全體學生及校方各派5名代表組成，共15人，處理《校園生活指引》解釋及申訴。涉及校方正式紀律覆核，必須以校方認可及授權為前提。此為構想，未列入現有六份制度草案。",
+text: "構想設立堅樂中學評議委員會，由學生代表會、全體學生及校方各派5名代表組成，共15人，處理《校園生活指引》解釋及申訴。涉及校方正式紀律覆核，必須以校方認可及授權為前提。此為構想，未列入現有七份制度草案。",
 },
 {
 id: "site-team",
@@ -54,7 +54,7 @@ text: `候選團隊仍在籌備，未全部確認。${team.map((member) => `${me
 {
 id: "site-documents",
 source: "希望之光制度文件庫",
-section: "六份制度草案",
+section: "七份制度草案",
 chapter: "全部屬草案",
 text: documents.map((document) => `《${document.title}（草案）》${document.chapters}章、${document.articles}條，${document.note}`).join("；") + "。所有文件尚未生效，亦未獲校方認可。",
 },
@@ -157,7 +157,7 @@ return selected;
 
 function extractiveAnswer(question: string, sources: Source[]) {
 if (sources.length === 0) {
-return "本網站現有政綱及六份制度草案中，未能找到足以回答此問題的資料。請改用較具體的關鍵詞查詢，或查閱制度文件庫；正式聯絡方式公布後，亦可向內閣查詢。";
+return "本網站現有政綱及七份制度草案中，未能找到足以回答此問題的資料。請改用較具體的關鍵詞查詢，或查閱制度文件庫；正式聯絡方式公布後，亦可向內閣查詢。";
 }
 const lines = sources.slice(0, 3).map((source, index) => `${index + 1}. ${source.excerpt}`);
 return `根據網站政綱及制度草案檢索結果：\n${lines.join("\n")}\n\n以上內容屬候選內閣政綱或制度草案；制度文件尚未生效，亦未獲校方認可。`;

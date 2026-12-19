@@ -54,12 +54,12 @@ const branches: OrganBranch[] = [
   {
     name: "獨立監察機關",
     role: "監察與問責",
-    tag: "組織規程待制定",
-    leaders: "獨立運作，與三權並列",
+    leaders: "監察主任、副監察主任、監察成員（五名，全校直選）、監察會議",
     units: [
-      { name: "履職及操守監察", text: "監察各機關及其成員履職與操守。" },
-      { name: "失當行為調查", text: "調查涉嫌失職、濫權或利益衝突事項。" },
-      { name: "監察結果公開", text: "公開監察及調查結果，接受公眾檢視。" },
+      { name: "調查組", text: "調查涉嫌失職、濫權、利益衝突或程序不公事項。" },
+      { name: "財政審查組", text: "審查自治組織財政運用及公共資源使用。" },
+      { name: "專責工作組", text: "按監察會議決議處理專責監察事項。" },
+      { name: "秘書處", text: "投訴登記、文件保存、會議安排及報告公布支援。" },
     ],
   },
 ];
@@ -107,7 +107,7 @@ export default function OrgChart() {
         <div className="org-node org-node-concept">
           <p><span className="status-tag">構想</span></p>
           <strong>堅樂中學評議委員會</strong>
-          <span>學生代表會、全體學生及校方各5名，共15人；處理指引解釋及申訴。此為政綱構想，尚未設立，未列入現有六份制度草案。</span>
+          <span>學生代表會、全體學生及校方各5名，共15人；處理指引解釋及申訴。此為政綱構想，尚未設立，未列入現有七份制度草案。</span>
         </div>
       </div>
     </section>

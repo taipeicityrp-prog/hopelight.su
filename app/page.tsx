@@ -9,9 +9,9 @@ const announcements = [
 ];
 
 const services = [
-  { title: "智能查詢", text: "檢索政綱及六份制度草案，答案附來源。", href: "/assistant" },
+  { title: "智能查詢", text: "檢索政綱及七份制度草案，答案附來源。", href: "/assistant" },
   { title: "政綱總覽", text: "四項核心政策及推行安排。", href: "/platform" },
-  { title: "制度文件庫", text: "六份草案的章節、條文及狀態。", href: "/documents" },
+  { title: "制度文件庫", text: "七份草案的章節、條文及狀態。", href: "/documents" },
   { title: "公民參與", text: "意見收集、聯署、公投及覆核。", href: "/participation" },
 ];
 
@@ -47,7 +47,7 @@ export default function HomePage() {
         </div>
         <dl className="key-figures" aria-label="政綱重點數字">
           <div><dt>4</dt><dd>項核心政策</dd></div>
-          <div><dt>6</dt><dd>份制度草案</dd></div>
+          <div><dt>7</dt><dd>份制度草案</dd></div>
           <div><dt>50%</dt><dd>全校聯署門檻</dd></div>
           <div><dt>15</dt><dd>人評議委員會構想</dd></div>
         </dl>

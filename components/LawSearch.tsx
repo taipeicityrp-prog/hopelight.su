@@ -67,7 +67,7 @@ export default function LawSearch({ laws, categories, statuses, initialCategory 
           </label>
           <button type="button" className="law-clear" onClick={clear}>清除條件</button>
         </div>
-        <p>檢索範圍包括法規名稱、章節、條文標題及全文。現有六份文件均屬草案，尚未生效，亦未獲校方認可。</p>
+        <p>檢索範圍包括法規名稱、章節、條文標題及全文。現有七份文件均屬草案，尚未生效，亦未獲校方認可。</p>
       </form>
 
       {submitted.trim() && (

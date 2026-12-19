@@ -6,6 +6,7 @@ export type LawCategory =
   | "行政機關"
   | "立法機關"
   | "司法機關"
+  | "獨立監察機關"
   | "選舉及公民參與"
   | "學生法例";
 
@@ -126,6 +127,20 @@ const registry: Array<Omit<LawRecord, "articles"> & { source: string }> = [
     history: ["選舉、聯署及公民投票草案；已加入學生立法優先、覆核及釋憲修訂補充條文。"],
     summary: "訂明學生選舉、聯署、公民投票、罷免及各類民主參與門檻與程序。",
   },
+  {
+    id: "student-supervision-regulation",
+    source: "《學生獨立監察機關組織規程（草案）》",
+    title: "基督教聖約教會堅樂中學學生獨立監察機關組織規程（草案）",
+    category: "獨立監察機關",
+    status: "草案",
+    chapters: 16,
+    articlesCount: 99,
+    promulgationDate: "待最終確認版本列明",
+    effectiveDate: "待最終確認版本列明",
+    enactedBy: "候選內閣籌備草案",
+    history: ["獨立監察機關組織規程草案；已加入學生立法優先、覆核及釋憲修訂補充條文。"],
+    summary: "訂明學生獨立監察機關的組織、監察成員產生、投訴受理、調查、財政審查及報告跟進程序。",
+  },
 ];
 
 /**
@@ -158,6 +173,7 @@ export const lawCategories: LawCategory[] = [
   "行政機關",
   "立法機關",
   "司法機關",
+  "獨立監察機關",
   "選舉及公民參與",
   "學生法例",
 ];

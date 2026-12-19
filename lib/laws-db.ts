@@ -11,7 +11,7 @@ import {
 /**
  * 法規資料庫（Neon / PostgreSQL）。
  * 設定 DATABASE_URL 後，首次存取會冪等建立 laws / law_articles 資料表，
- * 並以 bundled 法規 registry + content/knowledge.json 種子匯入六份草案。
+ * 並以 bundled 法規 registry + content/knowledge.json 種子匯入七份草案。
  * 之後法規列表、全文、搜尋及智能查詢均優先讀取 Neon；
  * 將來新法例寫入 Neon 後會自動出現。
  * 未設定 DATABASE_URL 或資料庫暫時不可用時，使用 bundled 資料 fallback。
