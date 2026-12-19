@@ -114,6 +114,9 @@ export default function HomePage() {
             ))}
           </div>
           <p className="diagram-note">權力分立・公開問責・依法自治・保障權利</p>
+          <p className="diagram-note">
+            任何人士可申請覆核法案；覆核未獲通過後，如指稱違反《聯合國兒童權利公約》或《學生自治制度》，可向司法機關內的憲法法庭申請釋憲。
+          </p>
         </div>
 
         <div className="review-panel">
